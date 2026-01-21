@@ -1,0 +1,253 @@
+# Game Studio Management System - Dependencies & Requirements
+
+## System Requirements
+- Node.js: v18.0.0 or higher (v25.2.1 recommended)
+- npm: v9.0.0 or higher
+- Modern web browser (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
+- RAM: 4GB minimum
+- Storage: 500MB for node_modules
+
+## Project Dependencies (from package.json)
+
+### Core Framework Dependencies
+- @angular/core@^21.1.0            # Angular framework core
+- @angular/common@^21.1.0          # Angular common module
+- @angular/platform-browser@^21.1.0 # Browser platform module
+- @angular/forms@^21.1.0           # Form handling and validation
+- @angular/compiler@^21.1.0        # Angular compiler
+
+### Build & CLI Tools
+- @angular/build@^21.1.0           # Angular build system
+- @angular/cli@^21.1.0             # Angular command-line interface
+- @angular/compiler-cli@^21.1.0    # CLI compiler
+
+### Reactive Programming
+- rxjs@^7.8.2                      # Reactive Extensions for JavaScript
+
+### AI Integration
+- @google/genai@^1.37.0            # Google Generative AI (Gemini API)
+
+### Styling
+- tailwindcss@latest               # Utility-first CSS framework
+
+## Development Dependencies
+
+### Build Tools
+- typescript@^5.9.0                # TypeScript language compiler
+- vite@^6.2.0                      # Frontend build tool
+
+### Type Definitions
+- @types/node@^22.14.0             # TypeScript definitions for Node.js
+
+## Installation
+
+### Install All Dependencies
+```bash
+npm install
+```
+
+This will install all dependencies listed in package.json
+
+### Install Specific Package
+```bash
+npm install package-name
+```
+
+### Update Dependencies
+```bash
+npm update
+```
+
+### Check Outdated Packages
+```bash
+npm outdated
+```
+
+## Optional Configuration
+
+### Gemini API Key
+For AI-powered game summaries, create a `.env.local` file:
+```
+API_KEY=your_gemini_api_key_here
+```
+
+The application works without this key (graceful degradation).
+
+## Development Tools
+
+These are installed as devDependencies and available during development:
+
+- **TypeScript**: Type checking and compilation
+- **Vite**: Fast dev server and build tool
+- **Angular CLI**: Development and build commands
+
+## Scripts
+
+Available npm scripts:
+
+```bash
+npm run dev        # Start development server with hot reload
+npm run build      # Build for production
+npm run preview    # Preview production build locally
+```
+
+## Browser Extensions (Recommended)
+
+For better development experience, install:
+- Angular DevTools (Chrome, Firefox)
+- Redux DevTools (Chrome, Firefox)
+- TypeScript Vue Plugin (VS Code)
+
+## Verifying Installation
+
+### Check Node.js Version
+```bash
+node --version
+```
+
+Should output v18.0.0 or higher
+
+### Check npm Version
+```bash
+npm --version
+```
+
+Should output v9.0.0 or higher
+
+### Check Installed Dependencies
+```bash
+npm list
+```
+
+Shows all installed packages and their versions
+
+## Troubleshooting Installation
+
+### Issue: npm install fails
+**Solution**: 
+```bash
+npm cache clean --force
+rm -r node_modules package-lock.json
+npm install
+```
+
+### Issue: Port already in use
+**Solution**: App will automatically use next available port
+
+### Issue: Angular version mismatch
+**Solution**: 
+```bash
+npm install -D @angular/cli@latest
+npx ng version
+```
+
+### Issue: Dependency conflicts
+**Solution**:
+```bash
+npm install --force
+# or
+npm install --legacy-peer-deps
+```
+
+## Performance Optimization
+
+### Bundle Size Optimization
+Current optimizations:
+- OnPush change detection strategy
+- Angular Signals (no RxJS overhead)
+- Standalone components
+- Tree-shaking enabled
+
+Bundle size: ~120 KB (main.js)
+
+### Node Modules Size
+After installation: ~500 MB
+
+To reduce, consider:
+- Using npm ci instead of npm install in CI/CD
+- Removing unnecessary dependencies
+- Using npm prune for production
+
+## Production Build
+
+### Build Command
+```bash
+npm run build
+```
+
+This creates:
+- Optimized JavaScript bundles
+- Tree-shaken and minified code
+- Source maps
+- Output in `dist/` directory
+
+### Build Optimization
+The build process includes:
+- JavaScript minification
+- CSS optimization
+- Asset optimization
+- Bundle splitting
+- Source map generation
+
+## Continuous Integration (CI/CD)
+
+### GitHub Actions Example
+```yaml
+- name: Install dependencies
+  run: npm ci
+  
+- name: Build
+  run: npm run build
+```
+
+## Docker Support (Optional)
+
+### Dockerfile
+```dockerfile
+FROM node:25-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+EXPOSE 3000
+CMD ["npm", "run", "dev"]
+```
+
+### Docker Build
+```bash
+docker build -t game-studio-mgmt .
+docker run -p 3000:3000 game-studio-mgmt
+```
+
+## Security Notes
+
+### Dependency Auditing
+```bash
+npm audit
+```
+
+Check for security vulnerabilities
+
+### Update to Patch Version
+```bash
+npm update --save
+```
+
+Keeps minor/patch updates only
+
+## License
+
+This project uses open-source packages. Review LICENSE files:
+- Angular: Apache 2.0
+- TypeScript: Apache 2.0
+- Tailwind CSS: MIT
+- RxJS: Apache 2.0
+- Vite: MIT
+- Google Generative AI: MIT
+
+---
+
+**Last Updated**: January 21, 2026  
+**Compatibility**: Angular 21.1.0, Node.js 18+, npm 9+
+

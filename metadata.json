@@ -1,0 +1,5 @@
+
+{
+  "name": "Game Studio Management System",
+  "description": "A simulated system for managing game development projects, including game creation, listing, AI-powered description summarization, and in-memory multi-user management. Starts with a single admin account ('admin'/'1234567890'). Admins can view/delete other users. User data and game data are stored in-memory and will not persist on refresh."
+}
